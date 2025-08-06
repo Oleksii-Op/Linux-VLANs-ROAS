@@ -54,7 +54,16 @@ Each VLAN is isolated at Layer 2 but connected through the router using VLAN sub
 - **PC1 – PC6**  
   Debian-based end hosts configured with VLAN-specific IP addresses and gateways.
 
+Dockerfile for all the devices
+```dockerfile
+FROM gns3/ipterm
+RUN apt-get update && \
+    apt-get install -y iptables iproute2 net-tools iputils-ping nmap hping3 conntrack && \
+    apt-get clean
+```
 ---
+
+
 
 
 ## End-Host Configuration
